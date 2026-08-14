@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Grammar MCQ Quiz - Riders to the Sea</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 12px;
+        }
+        .quiz-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 600px;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .timer-bar {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 14px;
+            color: #d9534f;
+            background: #fff0f0;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            border: 1px solid #fbc1c1;
+        }
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1c1e21;
+            margin-bottom: 18px;
+            line-height: 1.4;
+        }
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-btn {
+            background-color: #f8f9fa;
+            border: 1.5px solid #e4e6eb;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 14px;
+            text-align: left;
+            color: #050505;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .option-btn:active {
+            background-color: #e4e6eb;
+        }
+        .option-btn.selected {
+            background-color: #e7f3ff;
+            border-color: #1877f2;
+            color: #1877f2;
+            font-weight: 600;
+        }
+        .action-btn {
+            margin-top: 20px;
+            width: 100%;
+            background-color: #42b72a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .action-btn:active {
+            background-color: #36a420;
+        }
+        .score-container {
+            text-align: center;
+            padding: 20px 10px;
+        }
+        .score-container h2 {
+            font-size: 22px;
+            color: #1c1e21;
+            margin-bottom: 10px;
+        }
+        .score-container p {
+            font-size: 18px;
+            color: #606770;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-card" id="quiz-card">
+    <div class="timer-bar">
+        <span id="q-timer">Question: 30s</span>
+        <span id="total-timer">Total: 15:30</span>
+    </div>
+
+    <div class="question-text" id="question-text">Loading question...</div>
+    <div class="options-group" id="options-group"></div>
+
+    <button class="action-btn" onclick="submitAndNext()">Next Question</button>
+</div>
+
+<script>
+    const quizData = [
+        { q: "Identify the standard grammatical structure for the Irish English construction: 'the body is after being found in the far north'.", options: ["The body is being found in the far north.", "The body was found / has just been found in the far north.", "The body will be found in the far north.", "The body had been finding in the far north."], ans: 1 },
+        { q: "Transform into Indirect Speech: 'Give me a knife, Nora,' said Cathleen.", options: ["Cathleen asked Nora to gave her a knife.", "Cathleen told Nora to give her a knife.", "Cathleen asked Nora if she could give a knife.", "Cathleen ordered Nora that she gives her a knife."], ans: 1 },
+        { q: "Change the voice: 'The man sold us that knife.'", options: ["That knife had been sold to us by the man.", "That knife was sold to us by the man.", "We are sold that knife by the man.", "That knife is sold to us by the man."], ans: 1 },
+        { q: "Identify the mood of the verb in: 'The Lord spare us, Nora!'", options: ["Indicative mood", "Imperative mood", "Subjunctive mood (Optative)", "Infinitive mood"], ans: 2 },
+        { q: "Identify the correct relative pronoun function in: '...the man who was a great rower and fisher'.", options: ["Object of the verb 'was'", "Subject of the relative clause", "Possessive relative pronoun", "Adverbial relative pronoun"], ans: 1 },
+        { q: "Change into a negative sentence without altering meaning: 'It is surely Michael.'", options: ["It is not surely Michael.", "It cannot be anyone other than Michael.", "It is doubtful if it is Michael.", "Is it not surely Michael?"], ans: 1 },
+        { q: "Convert to complex sentence: 'Cathleen opens the bundle and takes out a bit of a stocking.'", options: ["Cathleen opened the bundle to take out a bit of a stocking.", "Opening the bundle, Cathleen took out a bit of a stocking.", "When Cathleen opens the bundle, she takes out a bit of a stocking.", "Cathleen opens the bundle taking out a bit of a stocking."], ans: 2 },
+        { q: "Identify the part of speech of 'keen' in: '...no one to keen him but the black hags'.", options: ["Noun", "Adjective", "Infinitive verb", "Adverb"], ans: 2 },
+        { q: "Standardize the non-standard dialect phrase: 'Will she see it was crying I was?'", options: ["Will she see that I was crying?", "Will she see it crying I had been?", "Will she see if I am crying?", "Will she see why I was crying?"], ans: 0 },
+        { q: "Choose the correct passive form: 'I dropped four of them.'", options: ["Four of them dropped by me.", "Four of them were dropped by me.", "Four of them had been dropped by me.", "Four of them are dropped by me."], ans: 1 },
+        { q: "Identify the clause type of 'if you set off walking from the rocks beyond':", options: ["Noun Clause", "Adverbial Clause of Condition", "Adjective Clause", "Principal Clause"], ans: 1 },
+        { q: "In the sentence 'Keep your back to the door the way the light'll not be on you', what function does 'the way' serve?", options: ["Preposition of place", "Subordinating conjunction of purpose (so that)", "Noun phrase acting as direct object", "Adverb of manner"], ans: 1 },
+        { q: "Identify the grammatical role of 'crying out' in the stage direction 'Nora... crying out':", options: ["Finite Past Tense", "Gerund phrase", "Present Participle phrase", "Infinitive phrase"], ans: 2 },
+        { q: "Rewrite as affirmative without changing meaning: 'Isn't it a queer hard thing to say?'", options: ["It is a very queer hard thing to say.", "It is not a queer hard thing to say.", "Is it a queer hard thing to say?", "It was a queer hard thing to say."], ans: 0 },
+        { q: "Identify the correct nominal form of the adjective 'bitter' from 'bitter thing':", options: ["Bitterly", "Bitterness", "Bittered", "Bittern"], ans: 1 },
+        { q: "Transform to Compound sentence: 'Looking out, Nora says she is coming.'", options: ["Nora looks out and says that she is coming.", "While looking out, Nora says she is coming.", "Because Nora looks out, she says she is coming.", "Nora, who looks out, says she is coming."], ans: 0 },
+        { q: "Identify the non-standard grammatical feature in: 'I seen the fearfulest thing.'", options: ["Use of past participle 'seen' instead of past tense 'saw'", "Incorrect superlative form", "Double negative construction", "Omission of auxiliary verb 'have'"], ans: 0 },
+        { q: "What is the standard comparative form of 'fearfulest' used in dialect?", options: ["Fearfuller", "More fearful", "Most fearful", "Fearfully"], ans: 1 },
+        { q: "Identify the tense of: 'There were two men rowing round with poteen.'", options: ["Past Simple", "Past Continuous", "Past Perfect Continuous", "Past Perfect"], ans: 1 },
+        { q: "Select the correct adjective derived from 'pitiful':", options: ["Pity", "Pitiless", "Piteous", "Pitiably"], ans: 2 },
+        { q: "Identify the grammatical error in standard English for: '...the oar of one of them caught the body, and they passing the black cliffs...'", options: ["Missing finite auxiliary verb 'were' before 'passing'", "Incorrect placement of preposition", "Inappropriate subject pronoun", "Incorrect tense of 'caught'"], ans: 0 },
+        { q: "Convert to simple sentence: 'Put these things away before she'll come in.'", options: ["Put these things away prior to her arrival.", "She will come in, so put these things away.", "Put these things away when she comes in.", "If she comes in, put these things away."], ans: 0 },
+        { q: "Identify the function of 'softly' in 'Maurya begins to keen softly':", options: ["Adjective modifying Maurya", "Adverb modifying the infinitive 'to keen'", "Preposition", "Abstract Noun"], ans: 1 },
+        { q: "Change to Indirect Speech: 'Did you see Bartley?' asked Cathleen.", options: ["Cathleen asked if she had seen Bartley.", "Cathleen asked whether did she see Bartley.", "Cathleen inquired that if she saw Bartley.", "Cathleen questioned if she sees Bartley."], ans: 0 },
+        { q: "Identify the grammatical nature of 'score' in 'three score stitches':", options: ["Ordinal number", "Numeral noun meaning twenty", "Collective adjective of ten", "Fractional quantity"], ans: 1 },
+        { q: "In the line 'God forgive you; isn't it a better thing...', what is the degree of comparison of 'better'?", options: ["Positive degree", "Comparative degree", "Superlative degree", "Absolute degree"], ans: 1 },
+        { q: "Transform to passive voice: 'Bartley put it on him in the morning.'", options: ["It was put on him by Bartley in the morning.", "It had been put on him by Bartley in the morning.", "He was put it on by Bartley in the morning.", "It is put on him by Bartley in the morning."], ans: 0 },
+        { q: "Identify the prepositional phrase in: 'They put them into a hole in the chimney corner.'", options: ["They put them", "into a hole in the chimney corner", "the chimney corner", "put them into"], ans: 1 },
+        { q: "Identify the sentence structure: 'Bartley will be lost now, and let you call in Eamon.'", options: ["Simple sentence", "Complex sentence", "Compound sentence", "Compound-Complex sentence"], ans: 2 },
+        { q: "Replace 'lamentation' with its verb form in: '...to be making lamentation for a thing that's done?'", options: ["...to be lamenting for a thing that's done?", "...to be lamentable for a thing that's done?", "...to be lamenter for a thing that's done?", "...to make lament for a thing that's done?"], ans: 0 }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+    let selectedOption = -1;
+    let questionSeconds = 30;
+    let totalSeconds = 930; // 15 mins 30 secs
+    let qTimer, tTimer;
+
+    function init() {
+        tTimer = setInterval(tickTotalTimer, 1000);
+        displayQuestion();
+    }
+
+    function displayQuestion() {
+        if (currentIndex >= quizData.length) {
+            endQuiz("Quiz Completed!");
+            return;
+        }
+
+        clearInterval(qTimer);
+        questionSeconds = 30;
+        selectedOption = -1;
+        document.getElementById('q-timer').innerText = `Question: ${questionSeconds}s`;
+
+        const q = quizData[currentIndex];
+        document.getElementById('question-text').innerText = `Q${currentIndex + 1}. ${q.q}`;
+
+        const container = document.getElementById('options-group');
+        container.innerHTML = '';
+
+        q.options.forEach((optText, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = optText;
+            btn.onclick = () => markOption(i, btn);
+            container.appendChild(btn);
+        });
+
+        qTimer = setInterval(tickQuestionTimer, 1000);
+    }
+
+    function markOption(index, element) {
+        selectedOption = index;
+        document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+        element.classList.add('selected');
+    }
+
+    function tickQuestionTimer() {
+        questionSeconds--;
+        document.getElementById('q-timer').innerText = `Question: ${questionSeconds}s`;
+        if (questionSeconds <= 0) {
+            submitAndNext();
+        }
+    }
+
+    function tickTotalTimer() {
+        totalSeconds--;
+        let m = Math.floor(totalSeconds / 60);
+        let s = totalSeconds % 60;
+        document.getElementById('total-timer').innerText = `Total: ${m}:${s < 10 ? '0' : ''}${s}`;
+
+        if (totalSeconds <= 0) {
+            endQuiz("Time Up! (15m 30s elapsed)");
+        }
+    }
+
+    function submitAndNext() {
+        if (selectedOption === quizData[currentIndex].ans) {
+            score++;
+        }
+        currentIndex++;
+        displayQuestion();
+    }
+
+    function endQuiz(message) {
+        clearInterval(qTimer);
+        clearInterval(tTimer);
+        document.getElementById('quiz-card').innerHTML = `
+            <div class="score-container">
+                <h2>${message}</h2>
+                <p>Your Final Score: <strong>${score} / ${quizData.length}</strong></p>
+            </div>
+        `;
+    }
+
+    window.onload = init;
+</script>
+
+</body>
+  </html>
+  
